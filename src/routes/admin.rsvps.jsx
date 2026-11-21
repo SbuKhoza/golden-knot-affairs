@@ -162,9 +162,9 @@ function RsvpsPage() {
       {filtered.length === 0 ? (
         <EmptyState title="No RSVPs found" description="Responses will appear here as guests reply." />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-border bg-card">
+        <div className="overflow-x-auto rounded-2xl border border-border bg-card shadow-sm">
           <table className="w-full min-w-[960px] text-left text-sm">
-            <thead className="border-b border-border bg-secondary/40 text-xs uppercase tracking-[0.15em] text-muted-foreground">
+            <thead className="border-b border-border bg-blush/30 text-xs uppercase tracking-[0.15em] text-muted-foreground">
               <tr>
                 <th className="px-4 py-3">Guest</th>
                 <th className="px-4 py-3">Seats</th>
@@ -178,7 +178,7 @@ function RsvpsPage() {
             </thead>
             <tbody>
               {filtered.map((r) => (
-                <tr key={r.id} className="border-b border-border/60 last:border-0">
+                <tr key={r.id} className="border-b border-border/60 transition-colors last:border-0 hover:bg-secondary/40">
                   <td className="px-4 py-3">{r.name}</td>
                   <td className="px-4 py-3">{r.seats}</td>
                   <td className="px-4 py-3">

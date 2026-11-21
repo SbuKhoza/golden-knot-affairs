@@ -146,7 +146,7 @@ function ProgramAdminPage() {
 
   return (
     <form onSubmit={handleSave} className="space-y-6">
-      <section className="rounded-xl border border-border bg-card p-6">
+      <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 className="font-display text-xl">Order of the day</h2>
@@ -173,7 +173,7 @@ function ProgramAdminPage() {
           ) : null}
 
           {items.map((item, index) => (
-            <div key={index} className="rounded-lg border border-border p-4">
+            <div key={index} className="rounded-xl border border-border bg-background/70 p-4 sm:p-5">
               <div className="grid gap-4 sm:grid-cols-[140px_1fr]">
                 <div>
                   <label className={labelClass} htmlFor={`time-${index}`}>
@@ -240,7 +240,7 @@ function ProgramAdminPage() {
         </button>
       </section>
 
-      <section className="rounded-xl border border-border bg-card p-6">
+      <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
         <h2 className="font-display text-xl">Your own program PDF (optional)</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Upload a designed program and guests will download that instead of the generated one.

@@ -24,4 +24,5 @@
 ## Admin interface refresh
 - [x] Restyle admin pages to match the uploaded elegant floral dashboard reference without changing existing workflows.
 - [x] Show a result modal after scans and manual approvals, with "Accept the next guest" and "Close" actions.
-- [ ] Validate the admin screens and guest-result modal in the preview.
+- [x] Validate the admin sign-in and scanner-access screens at desktop and mobile sizes.
+- [ ] Validate the dashboard and guest-result modal with an authorized staff session.

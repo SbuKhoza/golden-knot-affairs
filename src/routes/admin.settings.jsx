@@ -154,7 +154,7 @@ function SettingsPage() {
 
   return (
     <form onSubmit={handleSubmit} className="max-w-3xl space-y-8" noValidate>
-      <section className="rounded-xl border border-border bg-card p-6">
+      <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
         <h2 className="font-display text-xl">Couple</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Field label="Bride name" htmlFor="ws-bride">
@@ -166,7 +166,7 @@ function SettingsPage() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-border bg-card p-6">
+      <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
         <h2 className="font-display text-xl">Event details</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Field label="Wedding date" htmlFor="ws-date">
@@ -177,7 +177,7 @@ function SettingsPage() {
           </Field>
         </div>
 
-        <div className="mt-6 rounded-lg border border-border/60 p-4">
+        <div className="mt-6 rounded-xl border border-border/60 bg-background/50 p-4 sm:p-5">
           <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">Ceremony</h3>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
             <Field label="Ceremony time" htmlFor="ws-ceremony">
@@ -216,7 +216,7 @@ function SettingsPage() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-lg border border-border/60 p-4">
+        <div className="mt-4 rounded-xl border border-border/60 bg-background/50 p-4 sm:p-5">
           <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">Reception</h3>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
             <Field label="Reception time" htmlFor="ws-reception">
@@ -257,7 +257,7 @@ function SettingsPage() {
 
       </section>
 
-      <section className="rounded-xl border border-border bg-card p-6">
+      <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
         <h2 className="font-display text-xl">Wedding program design</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Choose the accent palette used when the wedding program PDF is generated. The invitation itself always
@@ -271,7 +271,7 @@ function SettingsPage() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-border bg-card p-6">
+      <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
         <h2 className="font-display text-xl">Invitation</h2>
         <div className="mt-4">
           <Field label="Wedding message" htmlFor="ws-message">
@@ -383,7 +383,7 @@ function SettingsPage() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-border bg-card p-6">
+      <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
         <h2 className="font-display text-xl">RSVP</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Field label="RSVP deadline" htmlFor="ws-deadline">

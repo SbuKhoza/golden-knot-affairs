@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AdminShell, StatCard } from "@/components/admin/AdminShell";
 import { Loader } from "@/components/common/Loader";
 import { subscribeToGuests } from "@/services/guestService";
@@ -96,8 +96,9 @@ function DashboardPage() {
               <p className="text-sm text-muted-foreground">Invitation response overview</p>
             </div>
           </div>
-          <div className="flex items-center gap-4 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
             <span className="flex items-center gap-2"><span className="size-2.5 rounded-full bg-primary" />Attending</span>
+            <span className="flex items-center gap-2"><span className="size-2.5 rounded-full bg-destructive" />Declined</span>
             <span className="flex items-center gap-2"><span className="size-2.5 rounded-full bg-gold" />Pending</span>
           </div>
         </div>
@@ -108,7 +109,11 @@ function DashboardPage() {
               <XAxis dataKey="name" stroke="var(--color-muted-foreground)" fontSize={12} />
               <YAxis allowDecimals={false} stroke="var(--color-muted-foreground)" fontSize={12} />
               <Tooltip />
-              <Bar dataKey="value" fill="var(--color-primary)" radius={[8, 8, 0, 0]} maxBarSize={160} />
+              <Bar dataKey="value" radius={[8, 8, 0, 0]} maxBarSize={160}>
+                <Cell fill="var(--color-primary)" />
+                <Cell fill="var(--color-destructive)" />
+                <Cell fill="var(--color-gold)" />
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>

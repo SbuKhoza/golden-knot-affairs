@@ -14,10 +14,10 @@ import {
   ScrollText,
   UserRoundCheck,
   UsersRound,
-  X,
   CircleX,
 } from "lucide-react";
 import { Loader } from "@/components/common/Loader";
+import { useAdminAuth } from "@/hooks/useAdminAuth";
 import { adminSignOut } from "@/services/authService";
 import floralSpray from "@/assets/admin-floral-spray.png";
 

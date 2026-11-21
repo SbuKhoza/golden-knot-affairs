@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { staffSignIn } from "@/services/authService";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
 import { friendlyError } from "@/utils/format";
+import { Flower2, LockKeyhole, Mail } from "lucide-react";
+import floralSpray from "@/assets/admin-floral-spray.png";
 
 export const Route = createFileRoute("/admin/login")({
   head: () => ({
@@ -48,41 +50,63 @@ function AdminLogin() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-4">
+    <main className="admin-portal relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12">
+      <img
+        src={floralSpray}
+        alt=""
+        loading="lazy"
+        width={1024}
+        height={1024}
+        className="pointer-events-none absolute -bottom-32 -right-24 w-[min(85vw,44rem)] select-none opacity-35"
+        aria-hidden="true"
+      />
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-sm rounded-2xl border border-border bg-card p-8 shadow-sm"
+        className="relative z-10 w-full max-w-md rounded-3xl border border-border bg-card/90 p-7 shadow-2xl backdrop-blur sm:p-10"
         noValidate
       >
-        <h1 className="text-center font-display text-2xl">Staff sign in</h1>
-        <div className="mt-8 space-y-4">
+        <div className="text-center">
+          <span className="mx-auto flex size-16 items-center justify-center rounded-full border border-gold/50 bg-blush/50 text-primary shadow-sm">
+            <Flower2 className="size-8" strokeWidth={1.5} aria-hidden="true" />
+          </span>
+          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.3em] text-primary">Wedding Invitation Admin</p>
+          <h1 className="mt-2 font-display text-4xl font-semibold text-foreground">Welcome back</h1>
+          <p className="mt-2 text-sm text-muted-foreground">Sign in to continue to the wedding portal.</p>
+        </div>
+        <div className="mt-8 space-y-5">
           <div>
-            <label htmlFor="email" className="mb-1.5 block text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            <label htmlFor="email" className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
               Email
             </label>
-            <input
-              id="email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="h-12 w-full rounded-md border border-input bg-background px-4 outline-none focus:ring-2 focus:ring-ring/40"
-              required
-            />
+            <span className="relative block">
+              <Mail className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-primary" aria-hidden="true" />
+              <input
+                id="email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="h-12 w-full rounded-xl border border-input bg-background pl-11 pr-4 outline-none transition focus:ring-2 focus:ring-ring/40"
+                required
+              />
+            </span>
           </div>
           <div>
-            <label htmlFor="password" className="mb-1.5 block text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            <label htmlFor="password" className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
               Password
             </label>
-            <input
-              id="password"
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="h-12 w-full rounded-md border border-input bg-background px-4 outline-none focus:ring-2 focus:ring-ring/40"
-              required
-            />
+            <span className="relative block">
+              <LockKeyhole className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-primary" aria-hidden="true" />
+              <input
+                id="password"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="h-12 w-full rounded-xl border border-input bg-background pl-11 pr-4 outline-none transition focus:ring-2 focus:ring-ring/40"
+                required
+              />
+            </span>
           </div>
         </div>
         {error ? (
@@ -93,11 +117,11 @@ function AdminLogin() {
         <button
           type="submit"
           disabled={busy}
-          className="mt-6 w-full rounded-md bg-primary py-3.5 text-xs uppercase tracking-[0.25em] text-primary-foreground disabled:opacity-60"
+          className="mt-6 min-h-12 w-full rounded-full bg-primary py-3.5 text-sm font-semibold text-primary-foreground shadow-md transition hover:brightness-105 disabled:opacity-60"
         >
           {busy ? "Signing in…" : "Sign in"}
         </button>
-        <p className="mt-6 text-center text-xs text-muted-foreground">
+        <p className="mt-6 text-center text-xs leading-relaxed text-muted-foreground">
           Admin accounts are created in the Firebase console — see FIREBASE_SETUP.md.
         </p>
       </form>

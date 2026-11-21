@@ -67,9 +67,9 @@ export function CheckInPanel() {
   if (loading) return <Loader label="Loading guests…" />;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="grid w-full grid-cols-2 rounded-md border border-border bg-card p-1 sm:inline-grid sm:w-auto">
+        <div className="grid w-full grid-cols-2 rounded-full border border-border bg-card p-1 shadow-sm sm:inline-grid sm:w-auto">
           {[
             ["scan", "Scan QR"],
             ["list", "Guest list"],
@@ -79,7 +79,7 @@ export function CheckInPanel() {
               type="button"
               onClick={() => setTab(key)}
               aria-pressed={tab === key}
-              className={`rounded px-5 py-3 text-xs uppercase tracking-[0.2em] transition sm:py-2 ${
+              className={`rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition sm:py-2 ${
                 tab === key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary"
               }`}
             >
@@ -128,10 +128,10 @@ function Scanner({ onResult }) {
   const [cameraError, setCameraError] = useState("");
   const [result, setResult] = useState(null);
 
-  function updateResult(nextResult) {
+  const updateResult = useCallback((nextResult) => {
     resultRef.current = nextResult;
     setResult(nextResult);
-  }
+  }, []);
 
   const stop = useCallback(() => {
     try {
@@ -174,7 +174,7 @@ function Scanner({ onResult }) {
         busyRef.current = false;
       }
     },
-    [onResult],
+    [onResult, updateResult],
   );
 
   async function start() {
@@ -207,13 +207,13 @@ function Scanner({ onResult }) {
 
   return (
     <section className="space-y-5">
-      <div className="overflow-hidden rounded-2xl border border-border bg-black">
+      <div className="overflow-hidden rounded-3xl border border-border bg-foreground shadow-xl">
         <div className="relative mx-auto aspect-square w-full max-w-md">
           <video ref={videoRef} muted playsInline className={`size-full object-cover ${running ? "" : "invisible"}`} />
           {running ? (
             <div aria-hidden="true" className="pointer-events-none absolute inset-[18%] rounded-2xl border-2 border-gold/80" />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-white/70">
+            <div className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-background/75">
               Camera is off
             </div>
           )}
@@ -225,7 +225,7 @@ function Scanner({ onResult }) {
           <button
             type="button"
             onClick={stop}
-            className="rounded-md border border-border px-6 py-3 text-xs uppercase tracking-[0.25em] transition hover:bg-secondary"
+            className="min-h-12 rounded-full border border-border bg-card px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition hover:bg-secondary"
           >
             Stop camera
           </button>
@@ -233,7 +233,7 @@ function Scanner({ onResult }) {
           <button
             type="button"
             onClick={start}
-            className="rounded-md bg-primary px-8 py-3.5 text-xs uppercase tracking-[0.25em] text-primary-foreground transition hover:bg-primary/90"
+            className="min-h-12 rounded-full bg-primary px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground shadow-md transition hover:brightness-105"
           >
             Start scanning
           </button>
@@ -388,7 +388,7 @@ function GuestList({ guests, onApproved, canRevert = false }) {
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search name or table…"
           aria-label="Search guests"
-          className="h-14 w-full rounded-md border border-input bg-background px-4 text-base outline-none focus:ring-2 focus:ring-ring/40 sm:h-12"
+          className="h-14 w-full rounded-xl border border-input bg-background px-4 text-base outline-none focus:ring-2 focus:ring-ring/40 sm:h-12"
         />
         <div className="grid grid-cols-3 gap-2">
           {FILTERS.map(([key, label]) => (
@@ -433,7 +433,7 @@ function GuestList({ guests, onApproved, canRevert = false }) {
               const needs = [g.dietaryRequirements, g.specialRequirements].filter(Boolean).join(" · ");
               const seats = g.numberOfSeats ?? 1;
               return (
-                <li key={g.id} className="rounded-xl border border-border bg-card p-4">
+              <li key={g.id} className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
                   <div className="flex items-start justify-between gap-3">
                     <p className="min-w-0 break-words font-display text-lg leading-snug">{fullName(g)}</p>
                     {approved ? (
@@ -472,9 +472,9 @@ function GuestList({ guests, onApproved, canRevert = false }) {
           </ul>
 
           {/* Tablets and desktop: table */}
-          <div className="hidden overflow-x-auto rounded-xl border border-border bg-card md:block">
+          <div className="hidden overflow-x-auto rounded-2xl border border-border bg-card shadow-sm md:block">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-border text-xs uppercase tracking-[0.15em] text-muted-foreground">
+              <thead className="border-b border-border bg-blush/30 text-xs uppercase tracking-[0.15em] text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3 font-medium">Guest</th>
                   <th className="px-4 py-3 font-medium">Seats</th>
@@ -489,7 +489,7 @@ function GuestList({ guests, onApproved, canRevert = false }) {
                   const approved = isGuestApproved(g);
                   const needs = [g.dietaryRequirements, g.specialRequirements].filter(Boolean).join(" · ");
                   return (
-                    <tr key={g.id} className="border-b border-border/60 last:border-0">
+                    <tr key={g.id} className="border-b border-border/60 transition-colors last:border-0 hover:bg-secondary/40">
                       <td className="px-4 py-3 font-medium">{fullName(g)}</td>
                       <td className="px-4 py-3">{g.numberOfSeats ?? 1}</td>
                       <td className="px-4 py-3">{g.tableNumber || "—"}</td>

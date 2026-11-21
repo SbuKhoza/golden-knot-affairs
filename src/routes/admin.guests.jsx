@@ -169,9 +169,9 @@ function GuestsPage() {
       {filtered.length === 0 ? (
         <EmptyState title="No guests yet" description="Add your first guest or import a CSV list." />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-border bg-card">
+        <div className="overflow-x-auto rounded-2xl border border-border bg-card shadow-sm">
           <table className="w-full min-w-[840px] text-left text-sm">
-            <thead className="border-b border-border bg-secondary/40 text-xs uppercase tracking-[0.15em] text-muted-foreground">
+            <thead className="border-b border-border bg-blush/30 text-xs uppercase tracking-[0.15em] text-muted-foreground">
               <tr>
                 {COLUMNS.map(([key, label]) => (
                   <th key={key} className="cursor-pointer select-none px-4 py-3" onClick={() => toggleSort(key)}>
@@ -184,7 +184,7 @@ function GuestsPage() {
             </thead>
             <tbody>
               {filtered.map((guest) => (
-                <tr key={guest.id} className="border-b border-border/60 last:border-0">
+                <tr key={guest.id} className="border-b border-border/60 transition-colors last:border-0 hover:bg-secondary/40">
                   <td className="px-4 py-3">{guest.firstName}</td>
                   <td className="px-4 py-3">{guest.surname}</td>
                   <td className="px-4 py-3">{guest.numberOfSeats}</td>
