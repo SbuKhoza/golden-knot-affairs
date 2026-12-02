@@ -11,9 +11,10 @@ import {
   subscribeToGuests,
 } from "@/services/guestService";
 import { announceWelcome } from "@/services/welcomeService";
+import { approvalOutcomeToCheckInResult, checkInResultCopy } from "@/utils/checkInOutcome";
 import { guestIdFromQr } from "@/utils/guestQr";
 import { friendlyError } from "@/utils/format";
-import { CircleCheck, CircleX, DoorOpen } from "lucide-react";
+import { CircleCheck, CircleX, DoorOpen, X } from "lucide-react";
 
 const FILTERS = [
   ["all", "All"],
@@ -165,9 +166,10 @@ function Scanner({ onResult }) {
           updateResult({ kind: "unknown" });
           return;
         }
-        updateResult({ kind: outcome.alreadyApproved ? "already" : "approved", guest: outcome.guest });
-        if (!outcome.alreadyApproved) onResult?.(outcome.guest);
-        if (navigator.vibrate) navigator.vibrate(outcome.alreadyApproved ? [80, 60, 80] : 120);
+        const checkInResult = approvalOutcomeToCheckInResult(outcome);
+        updateResult(checkInResult);
+        if (checkInResult.kind === "approved") onResult?.(checkInResult.guest);
+        if (navigator.vibrate) navigator.vibrate(checkInResult.kind === "already" ? [80, 60, 80] : 120);
       } catch (err) {
         updateResult({ kind: "error", message: friendlyError(err, "We couldn't check that code. Please try again.") });
       } finally {
@@ -262,17 +264,14 @@ function Scanner({ onResult }) {
 
 function CheckInResultDialog({ result, onNext, onClose }) {
   if (!result) return null;
-  const tones = {
-    approved: ["bg-primary/10 text-primary", "Guest accepted", "The guest has been approved for entry."],
-    already: ["bg-gold/20 text-foreground", "Already accepted", "This guest was approved earlier."],
-    unknown: ["bg-destructive/10 text-destructive", "Guest not found", "This code does not match a guest invitation."],
-    invalid: ["bg-destructive/10 text-destructive", "Guest not accepted", "This QR code is not a wedding entry pass."],
-    error: ["bg-destructive/10 text-destructive", "Guest not accepted", result.message || "We couldn't check this guest."],
-  };
-  const [tone, title, description] = tones[result.kind] || tones.error;
+  const copy = checkInResultCopy(result);
+  const tone = result.kind === "already"
+    ? "bg-gold/20 text-foreground"
+    : copy.accepted
+      ? "bg-primary/10 text-primary"
+      : "bg-destructive/10 text-destructive";
   const guest = result.guest;
-  const accepted = result.kind === "approved" || result.kind === "already";
-  const Icon = accepted ? CircleCheck : CircleX;
+  const Icon = copy.accepted ? CircleCheck : CircleX;
 
   return (
     <Modal open={Boolean(result)} onClose={onClose} title="Guest check-in">
@@ -280,7 +279,7 @@ function CheckInResultDialog({ result, onNext, onClose }) {
         <span className={`mx-auto flex size-16 items-center justify-center rounded-full ${tone}`}>
           <Icon className="size-9" strokeWidth={1.8} aria-hidden="true" />
         </span>
-        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">{title}</p>
+        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">{copy.title}</p>
         {guest ? (
           <>
             <p className="mt-2 break-words font-display text-3xl text-foreground">{fullName(guest)}</p>
@@ -294,7 +293,7 @@ function CheckInResultDialog({ result, onNext, onClose }) {
             ) : null}
           </>
         ) : (
-          <p className="mt-2 text-sm text-muted-foreground">{description}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{copy.description}</p>
         )}
         <div className="mt-7 grid gap-3 sm:grid-cols-2">
           <button
@@ -352,8 +351,9 @@ function GuestList({ guests, onApproved, canRevert = false }) {
         setApprovalResult({ kind: "unknown" });
         return;
       }
-      setApprovalResult({ kind: outcome.alreadyApproved ? "already" : "approved", guest: outcome.guest });
-      if (!outcome.alreadyApproved) onApproved?.(outcome.guest);
+      const checkInResult = approvalOutcomeToCheckInResult(outcome);
+      setApprovalResult(checkInResult);
+      if (checkInResult.kind === "approved") onApproved?.(checkInResult.guest);
     } catch (err) {
       const message = friendlyError(err, "We couldn't approve that guest. Please try again.");
       setError(message);

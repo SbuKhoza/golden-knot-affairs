@@ -4,8 +4,9 @@
 - [ ] Give every guest a unique QR invitation that opens their RSVP.
 - [ ] Show the guest's QR pass on their invitation page.
 - [x] Restrict invitation downloads, QR passes, and map links to attending guests.
-- [ ] Add an admin scanner that matches the QR to the guest and records arrival.
-- [ ] Test QR uniqueness and guest matching.
+- [x] Add an admin scanner that matches the QR to the guest and records arrival.
+- [x] Test QR uniqueness and guest matching.
+- [x] Test accepted, repeat, missing, invalid, and error check-in outcomes for scan/manual approval popups.
 
 - [x] PDF hero image: proportional cover crop (no squeezing), crop from bottom
 - [x] Remove box/border around guest name; explicit first name + surname spacing
