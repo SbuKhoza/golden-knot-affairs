@@ -4,6 +4,7 @@ import { GuestGate } from "@/components/wedding/GuestGate";
 import { GuestNav } from "@/components/wedding/GuestNav";
 import { Ornament } from "@/components/wedding/Ornament";
 import { downloadProgramPdf } from "@/utils/pdf";
+import { downloadFilledProgramTemplate } from "@/utils/pdfProgramFill";
 
 export const Route = createFileRoute("/program")({
   head: () => ({
@@ -31,7 +32,7 @@ function ProgramPage({ guest, settings, signOut }) {
     setError("");
     setBusy(true);
     try {
-      if (settings.programPdfUrl) window.open(settings.programPdfUrl, "_blank", "noopener");
+      if (settings.programPdfUrl) await downloadFilledProgramTemplate(settings);
       else await downloadProgramPdf(settings);
     } catch (err) {
       console.error("Program PDF download failed:", err);

@@ -5,6 +5,7 @@ import { Loader } from "@/components/common/Loader";
 import { defaultSettings, saveSettings, subscribeToSettings } from "@/services/settingsService";
 import { deleteWeddingFile, uploadWeddingFile } from "@/services/storageService";
 import { downloadProgramPdf } from "@/utils/pdf";
+import { downloadFilledProgramTemplate } from "@/utils/pdfProgramFill";
 import { friendlyError } from "@/utils/format";
 
 export const Route = createFileRoute("/admin/program")({
@@ -134,7 +135,9 @@ function ProgramAdminPage() {
     setError("");
     setPreviewing(true);
     try {
-      await downloadProgramPdf({ ...settings, programItems: items });
+      const draft = { ...settings, programItems: items };
+      if (settings.programPdfUrl) await downloadFilledProgramTemplate(draft);
+      else await downloadProgramPdf(draft);
     } catch (err) {
       setError(friendlyError(err));
     } finally {
@@ -244,6 +247,10 @@ function ProgramAdminPage() {
         <h2 className="font-display text-xl">Your own program PDF (optional)</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Upload a designed program and guests will download that instead of the generated one.
+          If it is a fillable PDF, the moments above are filled into fields named{" "}
+          <code>programTime_1</code>, <code>programEvent_1</code>, <code>programDescription_1</code>,{" "}
+          <code>programTime_2</code> … and a closing <code>additionalMessage</code>. When there are more
+          moments than slots, the page is repeated for the rest.
         </p>
         <div className="mt-4">
           <input

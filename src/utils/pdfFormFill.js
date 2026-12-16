@@ -14,6 +14,7 @@
 import { rgb } from "pdf-lib";
 import { downloadBlob } from "@/utils/pdf";
 import { getColorScheme } from "@/utils/pdfThemes";
+import { setFieldTextColor } from "@/utils/pdfFieldColor";
 import { drawGuestQr } from "@/utils/pdfGuestQr";
 import { applyVenueLink } from "@/utils/pdfVenueLinks";
 
@@ -169,7 +170,7 @@ function applyFieldAppearance(field, value, font, { fontSize, minFontSize, textC
   const resolvedFontSize = fittedFontSize(field, value, font, fontSize, minFontSize);
   field.setText(value);
   field.setFontSize(resolvedFontSize);
-  field.setTextColor(textColor);
+  setFieldTextColor(field, textColor);
   field.updateAppearances(font);
 }
 
